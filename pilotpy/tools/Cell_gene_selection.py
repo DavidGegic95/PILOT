@@ -16,6 +16,7 @@ import statsmodels.api as sm
 import plotly.express as px
 from matplotlib import cm
 from sklearn.linear_model import LinearRegression, HuberRegressor
+from threadpoolctl import threadpool_limits
 from sklearn.metrics import r2_score
 from gprofiler import GProfiler
 import plotly.io as pio
@@ -398,6 +399,7 @@ def fit_best_model_cell_types(target, data, sort_type = 'rsquare', min_target=0,
 
 
     
+@threadpool_limits.wrap(limits=1)  # avoid BLAS threading overhead in the many small fits
 def fit_best_model(target, data, model_type,max_iter_huber,epsilon_huber,pval_thr,modify_r2):
     """
     Find the best-fitted model for each factor.
